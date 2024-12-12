@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import lombok.Data;
 import org.poo.commandUtils.Command;
 import org.poo.inputClasses.User;
+import org.poo.user.Account;
 
 @Data
 public class ValidatorContext {
@@ -13,7 +14,7 @@ public class ValidatorContext {
         this.validator = validator;
     }
 
-    public void validate(Command command, User user, ArrayNode output) {
-        validator.validate(command, user, output);
+    public void validate(Command command, User user, ArrayNode output, Account account, double[] convertedAmount) {
+        validator.validate(command, user, output, account, convertedAmount);
     }
 }

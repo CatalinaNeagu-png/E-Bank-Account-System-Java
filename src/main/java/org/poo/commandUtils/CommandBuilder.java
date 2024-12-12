@@ -238,6 +238,20 @@ public class CommandBuilder {
                 payOnlineCommand.setOutputCommand(output);
                 return payOnlineCommand;
 
+            case "sendMoney":
+                SendMoneyCommand sendMoneyCommand = new SendMoneyCommand();
+                sendMoneyCommand.setEmailCommand(email);
+                sendMoneyCommand.setAccountFromCommand(account);
+                sendMoneyCommand.setAccountToCommand(receiver);
+                sendMoneyCommand.setAmountCommand(amount);
+                sendMoneyCommand.setDescriptionCommand(description);
+                sendMoneyCommand.setTimestampCommand(timestamp);
+                sendMoneyCommand.setUsersCommand(users);
+                sendMoneyCommand.setExchangeRatesCommand(exchangeRates);
+                sendMoneyCommand.setContextCommand(context);
+                sendMoneyCommand.setOutputCommand(output);
+                return sendMoneyCommand;
+
             default:
                 return null;
         }

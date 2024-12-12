@@ -3,6 +3,7 @@ package org.poo.commands;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commandUtils.Command;
 import org.poo.exceptions.CardNotFound;
+import org.poo.exceptions.ExchangeAmount;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
@@ -23,6 +24,7 @@ public class PayOnlineCommand extends Command {
     private ArrayList<Exchange> exchangeRates;
     private ValidatorContext context;
     private ArrayNode output;
+    private double convertedAmount;
 
     public void setEmailCommand(String email) {
         this.email = email;
@@ -68,6 +70,10 @@ public class PayOnlineCommand extends Command {
         this.output = output;
     }
 
+    public void setConvertedAmountCommand(double convertedAmount) {
+        this.convertedAmount = convertedAmount;
+    }
+
     @Override
     public void execute() {
         User user = null;
@@ -92,21 +98,22 @@ public class PayOnlineCommand extends Command {
                 continue;
             }
 
-            double convertedAmount = amount;
             if (!account.getCurrency().equals(currency)) {
-                for (Exchange exchange : exchangeRates) {
-                    if (exchange.getFrom().equals(currency) && exchange.getTo().equals(account.getCurrency())) {
-                        convertedAmount *= exchange.getRate();
-                        break;
-                    }
-                }
+                this.setExchangeRates(exchangeRates);
+                this.setAmount(amount);
+                this.setCurrency(currency);
+                context.setValidator(new ExchangeAmount());
+                double[] convertedAmount = new double[1];
+                context.validate(this, user, output, account, convertedAmount);
+                this.setConvertedAmountCommand(convertedAmount[0]);
             }
+
+            double finalAmount = convertedAmount != 0 ? convertedAmount : amount;
 
             for(Card card : account.getCards().get(account.getIBAN())) {
                 if(card.getCardNumber().equals(cardNumber)) {
-                    System.out.println("Paying online with card " + cardNumber + "  Balance : " + account.getBalance() +  "   with amount " + convertedAmount);
-                    if(account.getBalance() >= convertedAmount) {
-                        account.setBalance(account.getBalance() - convertedAmount);
+                    if(account.getBalance() >= finalAmount) {
+                        account.setBalance(account.getBalance() - finalAmount);
                         if (card.isOneTime()) {
                             account.getCards().get(account.getIBAN()).remove(card);
                             CreateOneTimeCardCommand newCard = new CreateOneTimeCardCommand();
@@ -124,10 +131,9 @@ public class PayOnlineCommand extends Command {
         }
 
         if (!cardFound) {
-            System.out.println("CardNotFound" + "   Timestamp : " + timestamp);
             this.setTimestamp(timestamp);
             context.setValidator(new CardNotFound());
-            context.validate(this, user, output);
+            context.validate(this, user, output, null, null);
         }
     }
 }

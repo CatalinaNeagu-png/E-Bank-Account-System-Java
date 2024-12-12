@@ -68,6 +68,18 @@ public class CommandFactory {
                         .exchangeRates(exchangeRates)
                         .output(output)
                         .build();
+
+            case "sendMoney":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .email(input.getEmail())
+                        .account(input.getAccount())
+                        .receiver(input.getReceiver())
+                        .amount(input.getAmount())
+                        .description(input.getDescription())
+                        .users(users)
+                        .exchangeRates(exchangeRates)
+                        .output(output)
+                        .build();
             default:
                 return null;
         }
