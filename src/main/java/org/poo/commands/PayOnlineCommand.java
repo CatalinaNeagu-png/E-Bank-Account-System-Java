@@ -1,6 +1,8 @@
 package org.poo.commands;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.commandUtils.Command;
 import org.poo.exceptions.CardNotFound;
 import org.poo.exceptions.ExchangeAmount;
@@ -25,6 +27,7 @@ public class PayOnlineCommand extends Command {
     private ValidatorContext context;
     private ArrayNode output;
     private double convertedAmount;
+    ObjectMapper objectMapper = new ObjectMapper();
 
     public void setEmailCommand(String email) {
         this.email = email;
@@ -112,6 +115,13 @@ public class PayOnlineCommand extends Command {
 
             for(Card card : account.getCards().get(account.getIBAN())) {
                 if(card.getCardNumber().equals(cardNumber)) {
+                    if(card.getStatus().equals("frozen")) {
+                        ObjectNode transaction = objectMapper.createObjectNode();
+                        transaction.put("timestamp", timestamp);
+                        transaction.put("description", "The card is frozen");
+                        user.addTransaction(transaction);
+                        return;
+                    }
                     if(account.getBalance() >= finalAmount) {
                         account.setBalance(account.getBalance() - finalAmount);
                         if (card.isOneTime()) {
@@ -123,8 +133,18 @@ public class PayOnlineCommand extends Command {
                             newCard.setUsersCommand(users);
                             newCard.execute();
                         }
+                        ObjectNode transaction = objectMapper.createObjectNode();
+                        transaction.put("timestamp", timestamp);
+                        transaction.put("description", "Card payment");
+                        transaction.put("commerciant", commerciant);
+                        transaction.put("amount", finalAmount);
+                        user.addTransaction(transaction);
                         return;
                     }
+                    ObjectNode transaction = objectMapper.createObjectNode();
+                    transaction.put("timestamp", timestamp);
+                    transaction.put("description", "Insufficient funds");
+                    user.addTransaction(transaction);
                     cardFound = true;
                 }
             }

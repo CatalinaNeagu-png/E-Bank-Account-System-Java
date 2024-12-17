@@ -37,6 +37,7 @@ public class CommandBuilder {
     private ArrayList<Exchange> exchangeRates = new ArrayList<>();
     private ArrayList<Commerciant> commerciants = new ArrayList<>();
     private ValidatorContext context;
+    private PrintTransactionsCommand printTransactionsCommand;
 
     public CommandBuilder(int timestamp, String command) {
         this.timestamp = timestamp;
@@ -159,6 +160,11 @@ public class CommandBuilder {
         return this;
     }
 
+    public CommandBuilder printTransactionsCommand(PrintTransactionsCommand printTransactionsCommand) {
+        this.printTransactionsCommand = printTransactionsCommand;
+        return this;
+    }
+
     public Command build() {
         switch (command) {
             case "addAccount":
@@ -186,6 +192,7 @@ public class CommandBuilder {
                 createCardCommand.setUsersCommand(users);
                 createCardCommand.setAccountCommand(account);
                 createCardCommand.setEmailCommand(email);
+                createCardCommand.setTimestampCommand(timestamp);
                 createCardCommand.setContextCommand(context);
                 return createCardCommand;
 
@@ -219,6 +226,7 @@ public class CommandBuilder {
                 DeleteCardCommand deleteCardCommand = new DeleteCardCommand();
                 deleteCardCommand.setEmailCommand(email);
                 deleteCardCommand.setCardNumberCommand(cardNumber);
+                deleteCardCommand.setTimestampCommand(timestamp);
                 deleteCardCommand.setUsersCommand(users);
                 deleteCardCommand.setContextCommand(context);
                 return deleteCardCommand;
@@ -251,6 +259,30 @@ public class CommandBuilder {
                 sendMoneyCommand.setContextCommand(context);
                 sendMoneyCommand.setOutputCommand(output);
                 return sendMoneyCommand;
+
+            case "printTransactions":
+                PrintTransactionsCommand printTransactionsCommand = new PrintTransactionsCommand();
+                printTransactionsCommand.setOutputCommand(output);
+                printTransactionsCommand.setEmailCommand(email);
+                printTransactionsCommand.setUsersCommand(users);
+                printTransactionsCommand.setTimestampCommand(timestamp);
+                return printTransactionsCommand;
+
+            case "setMinimumBalance":
+                SetMinimumBalanceCommand setMinimumBalanceCommand = new SetMinimumBalanceCommand();
+                setMinimumBalanceCommand.setAccountCommand(account);
+                setMinimumBalanceCommand.setAmountCommand(minBalance);
+                setMinimumBalanceCommand.setUsersCommand(users);
+                setMinimumBalanceCommand.setContextCommand(context);
+                return setMinimumBalanceCommand;
+
+            case "checkCardStatus":
+                CheckCardStatusCommand checkCardStatusCommand = new CheckCardStatusCommand();
+                checkCardStatusCommand.setCardNumberCommand(cardNumber);
+                checkCardStatusCommand.setTimestampCommand(timestamp);
+                checkCardStatusCommand.setUsersCommand(users);
+                checkCardStatusCommand.setContextCommand(context);
+                return checkCardStatusCommand;
 
             default:
                 return null;

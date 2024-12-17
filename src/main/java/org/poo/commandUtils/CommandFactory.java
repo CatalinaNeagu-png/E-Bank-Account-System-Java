@@ -1,6 +1,7 @@
 package org.poo.commandUtils;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import org.poo.commands.PrintTransactionsCommand;
 import org.poo.fileio.CommandInput;
 import org.poo.inputClasses.Commerciant;
 import org.poo.inputClasses.Exchange;
@@ -35,7 +36,7 @@ public class CommandFactory {
                         .users(users)
                         .build();
 
-            case "addFunds":
+            case "addFunds", "setMinimumBalance":
                 return new CommandBuilder(input.getTimestamp(), command)
                         .account(input.getAccount())
                         .amount(input.getAmount())
@@ -79,6 +80,20 @@ public class CommandFactory {
                         .users(users)
                         .exchangeRates(exchangeRates)
                         .output(output)
+                        .build();
+
+            case "printTransactions":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .output(output)
+                        .email(input.getEmail())
+                        .users(users)
+                        .build();
+
+            case "checkCardStatus":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .cardNumber(input.getCardNumber())
+                        .timestamp(input.getTimestamp())
+                        .users(users)
                         .build();
             default:
                 return null;

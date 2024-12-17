@@ -1,5 +1,7 @@
 package org.poo.commands;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
 import org.poo.user.Account;
@@ -15,6 +17,7 @@ public class AddAccountCommand extends Command {
     private double interestRate;
     private ArrayList<User> users;
     private ValidatorContext context;
+    ObjectMapper objectMapper = new ObjectMapper();
 
     public void setEmailCommand(String email) {
         this.email = email;
@@ -51,15 +54,18 @@ public class AddAccountCommand extends Command {
                 if(user.getAccounts() == null) {
                     user.setAccounts(new ArrayList<>());
                 }
+                Account account;
                 if(accountType.equals("classic")) {
-                    Account account = new Account(email, currency, accountType, org.poo.utils.Utils.generateIBAN(), timestamp);
-                    user.getAccounts().add(account);
-                    return;
+                    account = new Account(email, currency, accountType, org.poo.utils.Utils.generateIBAN(), timestamp);
                 } else {
-                    Account account = new Account(email, currency, accountType, org.poo.utils.Utils.generateIBAN(), timestamp, interestRate);
-                    user.getAccounts().add(account);
-                    return;
+                    account = new Account(email, currency, accountType, org.poo.utils.Utils.generateIBAN(), timestamp, interestRate);
                 }
+                user.getAccounts().add(account);
+                ObjectNode transaction = objectMapper.createObjectNode();
+                transaction.put("timestamp", timestamp);
+                transaction.put("description", "New account created");
+                user.addTransaction(transaction);
+                return;
             }
         }
     }

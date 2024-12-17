@@ -1,9 +1,11 @@
 package org.poo.bank;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import lombok.Data;
 import org.poo.commandUtils.Command;
 import org.poo.commandUtils.CommandFactory;
+import org.poo.commands.PrintTransactionsCommand;
 import org.poo.fileio.*;
 
 import java.util.ArrayList;
@@ -20,6 +22,7 @@ public class Bank {
     private ArrayList<CommandInput> commands = new ArrayList<>();
     private ArrayList<Commerciant> commerciants = new ArrayList<>();
 
+
     public Bank(ObjectInput inputData) {
         for(UserInput user : inputData.getUsers()) {
             this.users.add(new User(user));
@@ -30,6 +33,7 @@ public class Bank {
         for(CommandInput command : inputData.getCommands()) {
             this.commands.add(command);
         }
+
     }
 
     public void executeCommands(ArrayNode output) {

@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.commandUtils.Command;
+import org.poo.exceptions.AccountDeleted;
+import org.poo.exceptions.AccountNotDeleted;
+import org.poo.exceptions.CardNotFound;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
 import org.poo.user.Account;
@@ -44,25 +47,19 @@ public class DeleteAccountCommand extends Command {
             if(user.getAccounts() != null) {
                 for(Account account : user.getAccounts()) {
                     if(account.getIBAN().equals(this.account)) {
-                        user.getAccounts().remove(account);
-                        break;
+                        if(account.getBalance() == 0) {
+                            user.getAccounts().remove(account);
+                            this.setTimestamp(timestamp);
+                            context.setValidator(new AccountDeleted());
+                            context.validate(this, null, output, null, null);
+                            return;
+                        }
                     }
                 }
             }
         }
-
-        ObjectMapper objectMapper = new ObjectMapper();
-        ObjectNode result = objectMapper.createObjectNode();
-
-        result.put("command", "deleteAccount");
-
-        ObjectNode outputNode = objectMapper.createObjectNode();
-        outputNode.put("success", "Account deleted");
-        outputNode.put("timestamp", timestamp);
-
-        result.set("output", outputNode);
-        result.put("timestamp", timestamp);
-
-        output.add(result);
+        this.setTimestamp(timestamp);
+        context.setValidator(new AccountNotDeleted());
+        context.validate(this, null, output, null, null);
     }
 }

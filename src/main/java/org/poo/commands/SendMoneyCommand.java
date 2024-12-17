@@ -1,6 +1,8 @@
 package org.poo.commands;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.commandUtils.Command;
 import org.poo.exceptions.ExchangeAmount;
 import org.poo.exceptions.ValidatorContext;
@@ -22,6 +24,7 @@ public class SendMoneyCommand extends Command {
     private ValidatorContext context;
     private ArrayNode output;
     private double convertedAmount;
+    ObjectMapper objectMapper = new ObjectMapper();
 
     public void setEmailCommand(String email) {
         this.email = email;
@@ -70,6 +73,7 @@ public class SendMoneyCommand extends Command {
     @Override
     public void execute() {
         User userSender = null;
+        User userReceiver = null;
         Account sender = null;
         Account receiver = null;
 
@@ -84,6 +88,7 @@ public class SendMoneyCommand extends Command {
                     sender = account;
                 }
                 if (account.getIBAN().equals(accountTo)) {
+                    userReceiver = user;
                     receiver = account;
                 }
             }
@@ -111,6 +116,24 @@ public class SendMoneyCommand extends Command {
 
         sender.setBalance(sender.getBalance() - amount);
         receiver.setBalance(receiver.getBalance() + finalAmount);
+
+        ObjectNode transactionSender = objectMapper.createObjectNode();
+        transactionSender.put("timestamp", timestamp);
+        transactionSender.put("description", description);
+        transactionSender.put("senderIBAN", sender.getIBAN());
+        transactionSender.put("receiverIBAN", receiver.getIBAN());
+        transactionSender.put("amount", amount + " " + sender.getCurrency());
+        transactionSender.put("transferType", "sent");
+        userSender.addTransaction(transactionSender);
+
+        ObjectNode transactionReceiver = objectMapper.createObjectNode();
+        transactionReceiver.put("timestamp", timestamp);
+        transactionReceiver.put("description", description);
+        transactionReceiver.put("senderIBAN", sender.getIBAN());
+        transactionReceiver.put("receiverIBAN", receiver.getIBAN());
+        transactionReceiver.put("amount", amount + " " + sender.getCurrency());
+        transactionReceiver.put("transferType", "received");
+        userReceiver.addTransaction(transactionReceiver);
     }
 
 

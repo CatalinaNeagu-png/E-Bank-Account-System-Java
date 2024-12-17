@@ -1,5 +1,7 @@
 package org.poo.commands;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.commandUtils.Command;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
@@ -13,8 +15,10 @@ public class CreateCardCommand extends Command {
     private String status;
     private String account;
     private String email;
+    private int timestamp;
     private ArrayList<User> users;
     private ValidatorContext context;
+    ObjectMapper objectMapper = new ObjectMapper();
 
     public void setStatusCommand(String status) {
         this.status = status;
@@ -30,6 +34,10 @@ public class CreateCardCommand extends Command {
 
     public void setEmailCommand(String email) {
         this.email = email;
+    }
+
+    public void setTimestampCommand(int timestamp) {
+        this.timestamp = timestamp;
     }
 
     public void setContextCommand(ValidatorContext context) {
@@ -51,6 +59,13 @@ public class CreateCardCommand extends Command {
                             acc.getCards().put(acc.getIBAN(), new ArrayList<>());
                         }
                         acc.getCards().get(acc.getIBAN()).add(card);
+                        ObjectNode transaction = objectMapper.createObjectNode();
+                        transaction.put("timestamp", timestamp);
+                        transaction.put("description", "New card created");
+                        transaction.put("cardHolder", email);
+                        transaction.put("card", card.getCardNumber());
+                        transaction.put("account", account);
+                        user.addTransaction(transaction);
                     }
                 }
                 break;

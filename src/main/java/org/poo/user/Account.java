@@ -14,6 +14,7 @@ public class Account {
     private String accountType;
     private String IBAN;
     private double balance;
+    private double minimumBalance;
     private int timestamp;
     private double interestRate;
     private HashMap<String, ArrayList<Card>> cards;
@@ -24,6 +25,7 @@ public class Account {
         this.accountType = accountType;
         this.IBAN = IBAN;
         this.balance = 0;
+        this.minimumBalance = 0;
         this.timestamp = timestamp;
         this.interestRate = interestRate;
     }
@@ -34,6 +36,7 @@ public class Account {
         this.accountType = accountType;
         this.IBAN = IBAN;
         this.balance = 0;
+        this.minimumBalance = 0;
         this.timestamp = timestamp;
     }
 
