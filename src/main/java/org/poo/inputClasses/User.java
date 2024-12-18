@@ -9,25 +9,30 @@ import org.poo.fileio.UserInput;
 import org.poo.user.Account;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
 @Data
-public class User {
+public final class User {
     private String firstName;
     private String lastName;
     private String email;
     private ArrayList<Account> accounts;
-    private ArrayNode outputArray;
-    ObjectMapper objectMapper = new ObjectMapper();
+    private ArrayNode transactionArray;
+    private ArrayNode commerciantsArray;
+    private ObjectMapper objectMapper = new ObjectMapper();
 
-    public User(UserInput userData) {
+    public User(final UserInput userData) {
         this.firstName = userData.getFirstName();
         this.lastName = userData.getLastName();
         this.email = userData.getEmail();
-        this.outputArray = objectMapper.createArrayNode();
+        this.transactionArray = objectMapper.createArrayNode();
+        this.commerciantsArray = objectMapper.createArrayNode();
     }
 
-    public void addTransaction(ObjectNode transaction) {
-        outputArray.add(transaction); // Append the transaction to the shared array
+    /**
+     * Add transaction to the user.
+     * @param transaction the transaction to be added
+     */
+    public void addTransaction(final ObjectNode transaction) {
+        transactionArray.add(transaction);
     }
 }

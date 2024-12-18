@@ -5,7 +5,6 @@ import lombok.Data;
 import org.poo.commands.*;
 import org.poo.exceptions.CardNotFound;
 import org.poo.exceptions.ValidatorContext;
-import org.poo.inputClasses.Commerciant;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
 
@@ -13,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class CommandBuilder {
+public final class CommandBuilder {
     private String command;
     private String email;
     private String account;
@@ -32,150 +31,210 @@ public class CommandBuilder {
     private String accountType;
     private double interestRate;
     private List<String> accounts;
-    ArrayNode output;
+    private ArrayNode output;
     private ArrayList<User> users = new ArrayList<>();
     private ArrayList<Exchange> exchangeRates = new ArrayList<>();
-    private ArrayList<Commerciant> commerciants = new ArrayList<>();
     private ValidatorContext context;
-    private PrintTransactionsCommand printTransactionsCommand;
 
-    public CommandBuilder(int timestamp, String command) {
+    public CommandBuilder(final int timestamp, final String command) {
         this.timestamp = timestamp;
         this.command = command;
         this.context = new ValidatorContext(new CardNotFound());
     }
 
-    public CommandBuilder command(String command) {
-        this.command = command;
+    /**
+     * @param commandBuilder the command
+     * @return the command
+     */
+    public CommandBuilder command(final String commandBuilder) {
+        this.command = commandBuilder;
         return this;
     }
 
-    public CommandBuilder email(String email) {
-        this.email = email;
+    /**
+     * @param emailBuilder the email
+     * @return the email
+     */
+    public CommandBuilder email(final String emailBuilder) {
+        this.email = emailBuilder;
         return this;
     }
 
-    public CommandBuilder context(ValidatorContext context) {
-        this.context = context;
+    /**
+     * @param contextBuilder the context
+     * @return the context
+     */
+    public CommandBuilder context(final ValidatorContext contextBuilder) {
+        this.context = contextBuilder;
         return this;
     }
 
-    public CommandBuilder account(String account) {
-        this.account = account;
+    /**
+     * @param accountBuilder the account
+     * @return the account
+     */
+    public CommandBuilder account(final String accountBuilder) {
+        this.account = accountBuilder;
         return this;
     }
 
-    public CommandBuilder currency(String currency) {
-        this.currency = currency;
+    /**
+     * @param currencyBuilder the currency
+     * @return the currency
+     */
+    public CommandBuilder currency(final String currencyBuilder) {
+        this.currency = currencyBuilder;
         return this;
     }
 
-    public CommandBuilder amount(double amount) {
-        this.amount = amount;
+    /**
+     * @param amountBuilder the amount
+     * @return the amount
+     */
+    public CommandBuilder amount(final double amountBuilder) {
+        this.amount = amountBuilder;
         return this;
     }
 
-    public CommandBuilder minBalance(double minBalance) {
-        this.minBalance = minBalance;
+    /**
+     * @param descriptionBuilder the minimum balance
+     * @return the description balance
+     */
+    public CommandBuilder description(final String descriptionBuilder) {
+        this.description = descriptionBuilder;
         return this;
     }
 
-    public CommandBuilder target(String target) {
-        this.target = target;
+    /**
+     * @param cardNumberBuilder the card number
+     * @return the card number
+     */
+    public CommandBuilder cardNumber(final String cardNumberBuilder) {
+        this.cardNumber = cardNumberBuilder;
         return this;
     }
 
-    public CommandBuilder description(String description) {
-        this.description = description;
+    /**
+     * @param commerciantBuilder the commerciant
+     * @return the commerciant
+     */
+    public CommandBuilder commerciant(final String commerciantBuilder) {
+        this.commerciant = commerciantBuilder;
         return this;
     }
 
-    public CommandBuilder cardNumber(String cardNumber) {
-        this.cardNumber = cardNumber;
+    /**
+     * @param timestampBuilder the timestamp
+     * @return the timestamp
+     */
+    public CommandBuilder timestamp(final int timestampBuilder) {
+        this.timestamp = timestampBuilder;
         return this;
     }
 
-    public CommandBuilder commerciant(String commerciant) {
-        this.commerciant = commerciant;
+    /**
+     * @param startTimestampBuilder the start timestamp
+     * @return the start timestamp
+     */
+    public CommandBuilder startTimestamp(final int startTimestampBuilder) {
+        this.startTimestamp = startTimestampBuilder;
         return this;
     }
 
-    public CommandBuilder timestamp(int timestamp) {
-        this.timestamp = timestamp;
+    /**
+     * @param endTimestampBuilder the end timestamp
+     * @return the end timestamp
+     */
+    public CommandBuilder endTimestamp(final int endTimestampBuilder) {
+        this.endTimestamp = endTimestampBuilder;
         return this;
     }
 
-    public CommandBuilder startTimestamp(int startTimestamp) {
-        this.startTimestamp = startTimestamp;
+    /**
+     * @param receiverBuilder the receiver
+     * @return the receiver
+     */
+    public CommandBuilder receiver(final String receiverBuilder) {
+        this.receiver = receiverBuilder;
         return this;
     }
 
-    public CommandBuilder endTimestamp(int endTimestamp) {
-        this.endTimestamp = endTimestamp;
+    /**
+     * @param aliasBuilder the alias
+     * @return the alias
+     */
+    public CommandBuilder alias(final String aliasBuilder) {
+        this.alias = aliasBuilder;
         return this;
     }
 
-    public CommandBuilder receiver(String receiver) {
-        this.receiver = receiver;
+    /**
+     * @param accountTypeBuilder the account type
+     * @return the account type
+     */
+    public CommandBuilder accountType(final String accountTypeBuilder) {
+        this.accountType = accountTypeBuilder;
         return this;
     }
 
-    public CommandBuilder alias(String alias) {
-        this.alias = alias;
+    /**
+     * @param interestRateBuilder the interest rate
+     * @return the interest rate
+     */
+    public CommandBuilder interestRate(final double interestRateBuilder) {
+        this.interestRate = interestRateBuilder;
         return this;
     }
 
-    public CommandBuilder accountType(String accountType) {
-        this.accountType = accountType;
+    /**
+     * @param accountsBuilder the accounts
+     * @return the accounts
+     */
+    public CommandBuilder accounts(final List<String> accountsBuilder) {
+        this.accounts = accountsBuilder;
         return this;
     }
 
-    public CommandBuilder interestRate(double interestRate) {
-        this.interestRate = interestRate;
+    /**
+     * @param outputBuilder the output
+     * @return the output
+     */
+    public CommandBuilder output(final ArrayNode outputBuilder) {
+        this.output = outputBuilder;
         return this;
     }
 
-    public CommandBuilder accounts(List<String> accounts) {
-        this.accounts = accounts;
+    /**
+     * @param usersBuilder the users
+     * @return the users
+     */
+    public CommandBuilder users(final ArrayList<User> usersBuilder) {
+        this.users = usersBuilder;
         return this;
     }
 
-    public CommandBuilder output(ArrayNode output) {
-        this.output = output;
+    /**
+     * @param exchangeRatesBuilder the exchange rates
+     * @return the exchange rates
+     */
+    public CommandBuilder exchangeRates(final ArrayList<Exchange> exchangeRatesBuilder) {
+        this.exchangeRates = exchangeRatesBuilder;
         return this;
     }
 
-    public CommandBuilder users(ArrayList<User> users) {
-        this.users = users;
-        return this;
-    }
-
-    public CommandBuilder exchangeRates(ArrayList<Exchange> exchangeRates) {
-        this.exchangeRates = exchangeRates;
-        return this;
-    }
-
-    public CommandBuilder commerciants(ArrayList<Commerciant> commerciants) {
-        this.commerciants = commerciants;
-        return this;
-    }
-
-    public CommandBuilder printTransactionsCommand(PrintTransactionsCommand printTransactionsCommand) {
-        this.printTransactionsCommand = printTransactionsCommand;
-        return this;
-    }
-
+    /**
+     * @return the command
+     */
     public Command build() {
         switch (command) {
             case "addAccount":
                 AddAccountCommand addAccountCommand = new AddAccountCommand();
-                addAccountCommand.setEmailCommand(email);
-                addAccountCommand.setCurrencyCommand(currency);
-                addAccountCommand.setAccountTypeCommand(accountType);
-                addAccountCommand.setTimestampCommand(timestamp);
-                addAccountCommand.setInterestRateCommand(interestRate);
-                addAccountCommand.setUsersCommand(users);
-                addAccountCommand.setContextCommand(context);
+                addAccountCommand.setEmail(email);
+                addAccountCommand.setCurrency(currency);
+                addAccountCommand.setAccountType(accountType);
+                addAccountCommand.setTimestamp(timestamp);
+                addAccountCommand.setInterestRate(interestRate);
+                addAccountCommand.setUsers(users);
                 return addAccountCommand;
 
             case "printUsers":
@@ -188,101 +247,165 @@ public class CommandBuilder {
 
             case "createCard":
                 CreateCardCommand createCardCommand = new CreateCardCommand();
-                createCardCommand.setStatusCommand("active");
-                createCardCommand.setUsersCommand(users);
-                createCardCommand.setAccountCommand(account);
-                createCardCommand.setEmailCommand(email);
-                createCardCommand.setTimestampCommand(timestamp);
-                createCardCommand.setContextCommand(context);
+                createCardCommand.setStatus("active");
+                createCardCommand.setUsers(users);
+                createCardCommand.setAccount(account);
+                createCardCommand.setEmail(email);
+                createCardCommand.setTimestamp(timestamp);
+                createCardCommand.setContext(context);
                 return createCardCommand;
 
             case "createOneTimeCard":
                 CreateOneTimeCardCommand createOneTimeCardCommand = new CreateOneTimeCardCommand();
-                createOneTimeCardCommand.setStatusCommand("active");
-                createOneTimeCardCommand.setUsersCommand(users);
-                createOneTimeCardCommand.setAccountCommand(account);
-                createOneTimeCardCommand.setEmailCommand(email);
-                createOneTimeCardCommand.setContextCommand(context);
+                createOneTimeCardCommand.setStatus("active");
+                createOneTimeCardCommand.setUsers(users);
+                createOneTimeCardCommand.setAccount(account);
+                createOneTimeCardCommand.setEmail(email);
+                createOneTimeCardCommand.setTimestamp(timestamp);
                 return createOneTimeCardCommand;
 
             case "addFunds":
                 AddFundsCommand addFundsCommand = new AddFundsCommand();
-                addFundsCommand.setAccountCommand(account);
-                addFundsCommand.setAmountCommand(amount);
-                addFundsCommand.setUsersCommand(users);
-                addFundsCommand.setContextCommand(context);
+                addFundsCommand.setAccount(account);
+                addFundsCommand.setAmount(amount);
+                addFundsCommand.setUsers(users);
                 return addFundsCommand;
 
             case "deleteAccount":
                 DeleteAccountCommand deleteAccountCommand = new DeleteAccountCommand();
-                deleteAccountCommand.setAccountCommand(account);
-                deleteAccountCommand.setTimestampCommand(timestamp);
-                deleteAccountCommand.setOutputCommand(output);
-                deleteAccountCommand.setUsersCommand(users);
-                deleteAccountCommand.setContextCommand(context);
+                deleteAccountCommand.setAccount(account);
+                deleteAccountCommand.setTimestamp(timestamp);
+                deleteAccountCommand.setOutput(output);
+                deleteAccountCommand.setUsers(users);
+                deleteAccountCommand.setContext(context);
                 return deleteAccountCommand;
 
             case "deleteCard":
                 DeleteCardCommand deleteCardCommand = new DeleteCardCommand();
-                deleteCardCommand.setEmailCommand(email);
-                deleteCardCommand.setCardNumberCommand(cardNumber);
-                deleteCardCommand.setTimestampCommand(timestamp);
-                deleteCardCommand.setUsersCommand(users);
-                deleteCardCommand.setContextCommand(context);
+                deleteCardCommand.setEmail(email);
+                deleteCardCommand.setCardNumber(cardNumber);
+                deleteCardCommand.setTimestamp(timestamp);
+                deleteCardCommand.setUsers(users);
                 return deleteCardCommand;
 
             case "payOnline":
                 PayOnlineCommand payOnlineCommand = new PayOnlineCommand();
-                payOnlineCommand.setEmailCommand(email);
-                payOnlineCommand.setCurrencyCommand(currency);
-                payOnlineCommand.setAmountCommand(amount);
-                payOnlineCommand.setDescriptionCommand(description);
-                payOnlineCommand.setCardNumberCommand(cardNumber);
-                payOnlineCommand.setCommerciantCommand(commerciant);
-                payOnlineCommand.setTimestampCommand(timestamp);
-                payOnlineCommand.setUsersCommand(users);
-                payOnlineCommand.setExchangeRatesCommand(exchangeRates);
-                payOnlineCommand.setContextCommand(context);
-                payOnlineCommand.setOutputCommand(output);
+                payOnlineCommand.setEmail(email);
+                payOnlineCommand.setCommand(command);
+                payOnlineCommand.setCurrency(currency);
+                payOnlineCommand.setAmount(amount);
+                payOnlineCommand.setCardNumber(cardNumber);
+                payOnlineCommand.setCommerciant(commerciant);
+                payOnlineCommand.setTimestamp(timestamp);
+                payOnlineCommand.setUsers(users);
+                payOnlineCommand.setExchangeRates(exchangeRates);
+                payOnlineCommand.setContext(context);
+                payOnlineCommand.setOutput(output);
                 return payOnlineCommand;
 
             case "sendMoney":
                 SendMoneyCommand sendMoneyCommand = new SendMoneyCommand();
-                sendMoneyCommand.setEmailCommand(email);
-                sendMoneyCommand.setAccountFromCommand(account);
-                sendMoneyCommand.setAccountToCommand(receiver);
-                sendMoneyCommand.setAmountCommand(amount);
-                sendMoneyCommand.setDescriptionCommand(description);
-                sendMoneyCommand.setTimestampCommand(timestamp);
-                sendMoneyCommand.setUsersCommand(users);
-                sendMoneyCommand.setExchangeRatesCommand(exchangeRates);
-                sendMoneyCommand.setContextCommand(context);
-                sendMoneyCommand.setOutputCommand(output);
+                sendMoneyCommand.setAccountFrom(account);
+                sendMoneyCommand.setAccountTo(receiver);
+                sendMoneyCommand.setAmount(amount);
+                sendMoneyCommand.setDescription(description);
+                sendMoneyCommand.setTimestamp(timestamp);
+                sendMoneyCommand.setUsers(users);
+                sendMoneyCommand.setExchangeRates(exchangeRates);
+                sendMoneyCommand.setContext(context);
+                sendMoneyCommand.setOutput(output);
                 return sendMoneyCommand;
 
             case "printTransactions":
                 PrintTransactionsCommand printTransactionsCommand = new PrintTransactionsCommand();
-                printTransactionsCommand.setOutputCommand(output);
-                printTransactionsCommand.setEmailCommand(email);
-                printTransactionsCommand.setUsersCommand(users);
-                printTransactionsCommand.setTimestampCommand(timestamp);
+                printTransactionsCommand.setOutput(output);
+                printTransactionsCommand.setEmail(email);
+                printTransactionsCommand.setUsers(users);
+                printTransactionsCommand.setTimestamp(timestamp);
                 return printTransactionsCommand;
 
             case "setMinimumBalance":
                 SetMinimumBalanceCommand setMinimumBalanceCommand = new SetMinimumBalanceCommand();
-                setMinimumBalanceCommand.setAccountCommand(account);
-                setMinimumBalanceCommand.setAmountCommand(minBalance);
-                setMinimumBalanceCommand.setUsersCommand(users);
-                setMinimumBalanceCommand.setContextCommand(context);
+                setMinimumBalanceCommand.setAccount(account);
+                setMinimumBalanceCommand.setAmount(amount);
+                setMinimumBalanceCommand.setUsers(users);
                 return setMinimumBalanceCommand;
 
             case "checkCardStatus":
                 CheckCardStatusCommand checkCardStatusCommand = new CheckCardStatusCommand();
-                checkCardStatusCommand.setCardNumberCommand(cardNumber);
-                checkCardStatusCommand.setTimestampCommand(timestamp);
-                checkCardStatusCommand.setUsersCommand(users);
-                checkCardStatusCommand.setContextCommand(context);
+                checkCardStatusCommand.setCardNumber(cardNumber);
+                checkCardStatusCommand.setCommand(command);
+                checkCardStatusCommand.setTimestamp(timestamp);
+                checkCardStatusCommand.setUsers(users);
+                checkCardStatusCommand.setContext(context);
+                checkCardStatusCommand.setOutput(output);
                 return checkCardStatusCommand;
+
+            case "setAlias":
+                SetAliasCommand setAliasCommand = new SetAliasCommand();
+                setAliasCommand.setEmail(email);
+                setAliasCommand.setAccount(account);
+                setAliasCommand.setAlias(alias);
+                setAliasCommand.setUsers(users);
+                return setAliasCommand;
+
+            case "changeInterestRate":
+                ChangeInterestRateCommand changeInterestRateCommand
+                        = new ChangeInterestRateCommand();
+                changeInterestRateCommand.setAccount(account);
+                changeInterestRateCommand.setTimestamp(timestamp);
+                changeInterestRateCommand.setCommand(command);
+                changeInterestRateCommand.setOutput(output);
+                changeInterestRateCommand.setInterestRate(interestRate);
+                changeInterestRateCommand.setUsers(users);
+                changeInterestRateCommand.setContext(context);
+                return changeInterestRateCommand;
+
+            case "addInterest":
+                AddInterestCommand addInterestCommand = new AddInterestCommand();
+                addInterestCommand.setAccount(account);
+                addInterestCommand.setTimestamp(timestamp);
+                addInterestCommand.setCommand(command);
+                addInterestCommand.setOutput(output);
+                addInterestCommand.setUsers(users);
+                addInterestCommand.setContext(context);
+                return addInterestCommand;
+
+            case "splitPayment":
+                SplitPaymentCommand splitPaymentCommand = new SplitPaymentCommand();
+                splitPaymentCommand.setAccounts(accounts);
+                splitPaymentCommand.setCurrency(currency);
+                splitPaymentCommand.setAmount(amount);
+                splitPaymentCommand.setTimestamp(timestamp);
+                splitPaymentCommand.setUsers(users);
+                splitPaymentCommand.setExchangeRates(exchangeRates);
+                splitPaymentCommand.setContext(context);
+                splitPaymentCommand.setOutput(output);
+                return splitPaymentCommand;
+
+            case "report":
+                ReportCommand reportCommand = new ReportCommand();
+                reportCommand.setOutput(output);
+                reportCommand.setCommand(command);
+                reportCommand.setStartTimestamp(startTimestamp);
+                reportCommand.setEndTimestamp(endTimestamp);
+                reportCommand.setTimestamp(timestamp);
+                reportCommand.setAccount(account);
+                reportCommand.setUsers(users);
+                reportCommand.setContext(context);
+                return reportCommand;
+
+            case "spendingsReport":
+                SpendingsReportCommand spendingsReportCommand = new SpendingsReportCommand();
+                spendingsReportCommand.setOutput(output);
+                spendingsReportCommand.setCommand(command);
+                spendingsReportCommand.setStartTimestamp(startTimestamp);
+                spendingsReportCommand.setEndTimestamp(endTimestamp);
+                spendingsReportCommand.setTimestamp(timestamp);
+                spendingsReportCommand.setAccount(account);
+                spendingsReportCommand.setUsers(users);
+                spendingsReportCommand.setContext(context);
+                return spendingsReportCommand;
 
             default:
                 return null;

@@ -1,7 +1,9 @@
 package org.poo.commands;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import lombok.Data;
 import org.poo.commandUtils.Command;
-import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
 import org.poo.user.Account;
 import org.poo.user.Card;
@@ -9,49 +11,38 @@ import org.poo.user.Card;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class CreateOneTimeCardCommand extends Command {
+@Data
+public final class CreateOneTimeCardCommand extends Command {
     private String status;
     private String account;
     private String email;
+    private int timestamp;
     private ArrayList<User> users;
-    private ValidatorContext context;
-
-    public void setStatusCommand(String status) {
-        this.status = status;
-    }
-
-    public void setUsersCommand(ArrayList<User> users) {
-        this.users = users;
-    }
-
-    public void setAccountCommand(String account) {
-        this.account = account;
-    }
-
-    public void setEmailCommand(String email) {
-        this.email = email;
-    }
-
-    public void setContextCommand(ValidatorContext context) {
-        this.context = context;
-    }
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     public void execute() {
-        for(User user : users) {
-            if(user.getAccounts() == null) {
+        for (User user : users) {
+            if (user.getAccounts() == null) {
                 continue;
             }
-            if(user.getEmail().equals(email)) {
+            if (user.getEmail().equals(email)) {
                 Card card = new Card(org.poo.utils.Utils.generateCardNumber(), status, account);
                 card.setOneTime(true);
-                for(Account account : user.getAccounts()) {
-                    if(account.getIBAN().equals(this.account)) {
-                        if(account.getCards() == null) {
-                            account.setCards(new HashMap<>());
-                            account.getCards().put(account.getIBAN(), new ArrayList<>());
+                for (Account acc : user.getAccounts()) {
+                    if (acc.getIBAN().equals(this.account)) {
+                        if (acc.getCards() == null) {
+                            acc.setCards(new HashMap<>());
+                            acc.getCards().put(acc.getIBAN(), new ArrayList<>());
                         }
-                        account.getCards().get(account.getIBAN()).add(card);
+                        acc.getCards().get(acc.getIBAN()).add(card);
+                        ObjectNode transaction = objectMapper.createObjectNode();
+                        transaction.put("timestamp", timestamp);
+                        transaction.put("description", "New card created");
+                        transaction.put("cardHolder", email);
+                        transaction.put("card", card.getCardNumber());
+                        transaction.put("account", account);
+                        user.addTransaction(transaction);
                     }
                 }
                 break;

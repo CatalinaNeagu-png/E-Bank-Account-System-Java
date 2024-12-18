@@ -3,12 +3,15 @@ package org.poo.commandUtils;
 import lombok.Data;
 
 @Data
-public class CommandInvoker {
+public final class CommandInvoker {
     private Command command;
 
     public CommandInvoker() { }
 
-    public void executeCommand(Command command) {
-        command.execute();
+    /**
+     * Execute the command
+     */
+    public void executeCommand(final Command commandToExecute) {
+        commandToExecute.execute();
     }
 }

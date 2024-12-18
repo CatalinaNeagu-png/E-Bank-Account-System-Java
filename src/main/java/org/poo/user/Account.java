@@ -8,29 +8,37 @@ import java.util.HashMap;
 
 @Getter
 @Setter
-public class Account {
+public final class Account {
     private String email;
     private String currency;
     private String accountType;
     private String IBAN;
+    private String alias;
     private double balance;
     private double minimumBalance;
     private int timestamp;
     private double interestRate;
     private HashMap<String, ArrayList<Card>> cards;
+    private ArrayList<Transaction> transactions;
 
-    public Account(String email, String currency, String accountType, String IBAN, int timestamp, double interestRate) {
+    public Account(final String email, final String currency,
+                   final String accountType, final String IBAN,
+                   final int timestamp, final double interestRate) {
         this.email = email;
         this.currency = currency;
         this.accountType = accountType;
         this.IBAN = IBAN;
+        this.alias = "";
         this.balance = 0;
         this.minimumBalance = 0;
         this.timestamp = timestamp;
         this.interestRate = interestRate;
+        this.transactions = new ArrayList<>();
     }
 
-    public Account(String email, String currency, String accountType, String IBAN, int timestamp) {
+    public Account(final String email, final String currency,
+                   final String accountType, final String IBAN,
+                   final int timestamp) {
         this.email = email;
         this.currency = currency;
         this.accountType = accountType;
@@ -38,7 +46,10 @@ public class Account {
         this.balance = 0;
         this.minimumBalance = 0;
         this.timestamp = timestamp;
+        this.transactions = new ArrayList<>();
     }
 
-    public Account() {}
+    public Account() {
+
+    }
 }

@@ -29,7 +29,12 @@ public abstract class Command {
     private ArrayList<Exchange> exchangeRates;
     private double convertedAmount;
 
-    public Command() {}
+    public Command() {
 
+    }
+
+    /**
+     * Execute the command
+     */
     public abstract void execute();
 }

@@ -1,18 +1,28 @@
 package org.poo.commandUtils;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import org.poo.commands.PrintTransactionsCommand;
 import org.poo.fileio.CommandInput;
-import org.poo.inputClasses.Commerciant;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
 
 import java.util.ArrayList;
 
 public class CommandFactory {
-    public static Command createCommand(String command, CommandInput input,
-                                        ArrayList<User> users,ArrayList<Exchange> exchangeRates,
-                                        ArrayList<Commerciant> commerciants, ArrayNode output) {
+
+    /**
+     * Create a command based on the input
+     * @param command the command to be executed
+     * @param input the input for the command
+     * @param users the list of users
+     * @param exchangeRates the list of exchange rates
+     * @param output the output of the command
+     * @return the command to be executed
+     */
+    public static Command createCommand(final String command,
+                                        final CommandInput input,
+                                        final ArrayList<User> users,
+                                        final ArrayList<Exchange> exchangeRates,
+                                        final ArrayNode output) {
         switch (command) {
             case "addAccount":
                 return new CommandBuilder(input.getTimestamp(), command)
@@ -43,7 +53,7 @@ public class CommandFactory {
                         .users(users)
                         .build();
 
-            case "deleteAccount":
+            case "deleteAccount", "addInterest":
                 return new CommandBuilder(input.getTimestamp(), command)
                         .account(input.getAccount())
                         .output(output)
@@ -93,6 +103,42 @@ public class CommandFactory {
                 return new CommandBuilder(input.getTimestamp(), command)
                         .cardNumber(input.getCardNumber())
                         .timestamp(input.getTimestamp())
+                        .users(users)
+                        .output(output)
+                        .build();
+
+            case "setAlias":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .email(input.getEmail())
+                        .account(input.getAccount())
+                        .alias(input.getAlias())
+                        .users(users)
+                        .build();
+
+            case "changeInterestRate":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .account(input.getAccount())
+                        .output(output)
+                        .interestRate(input.getInterestRate())
+                        .users(users)
+                        .build();
+
+            case "splitPayment":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .accounts(input.getAccounts())
+                        .currency(input.getCurrency())
+                        .amount(input.getAmount())
+                        .users(users)
+                        .exchangeRates(exchangeRates)
+                        .output(output)
+                        .build();
+
+            case "report", "spendingsReport":
+                return new CommandBuilder(input.getTimestamp(), command)
+                        .output(output)
+                        .startTimestamp(input.getStartTimestamp())
+                        .endTimestamp(input.getEndTimestamp())
+                        .account(input.getAccount())
                         .users(users)
                         .build();
             default:

@@ -10,7 +10,7 @@ public class Exchange {
     private double rate;
     private int timestamp;
 
-    public Exchange(ExchangeInput exchangeData) {
+    public Exchange(final ExchangeInput exchangeData) {
         this.from = exchangeData.getFrom();
         this.to = exchangeData.getTo();
         this.rate = exchangeData.getRate();

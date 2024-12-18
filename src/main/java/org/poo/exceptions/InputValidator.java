@@ -6,5 +6,16 @@ import org.poo.inputClasses.User;
 import org.poo.user.Account;
 
 public interface InputValidator {
-    void validate(Command command, User user, ArrayNode output, Account account, double[] convertedAmount);
+
+    /**
+     * Validate the input
+     * @param command the command to validate
+     * @param user the user
+     * @param output the output
+     * @param account the account
+     * @param convertedAmount the converted amount
+     */
+    void validate(Command command, User user,
+                  ArrayNode output, Account account,
+                  double[] convertedAmount);
 }

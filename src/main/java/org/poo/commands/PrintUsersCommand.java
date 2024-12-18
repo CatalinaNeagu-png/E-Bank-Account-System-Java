@@ -13,7 +13,7 @@ import org.poo.user.Card;
 import java.util.ArrayList;
 
 @Data
-public class PrintUsersCommand extends Command {
+public final class PrintUsersCommand extends Command {
     private ArrayList<User> users;
     private int timestamp;
     private ArrayNode output;
@@ -28,21 +28,21 @@ public class PrintUsersCommand extends Command {
 
         ArrayNode usersArray = result.putArray("output");
 
-        for(User user : users) {
+        for (User user : users) {
             ObjectNode userNode = objectMapper.createObjectNode();
             userNode.put("firstName", user.getFirstName());
             userNode.put("lastName", user.getLastName());
             userNode.put("email", user.getEmail());
 
             ArrayNode accountsArray = userNode.putArray("accounts");
-            if(user.getAccounts() != null) {
-                for(Account account : user.getAccounts()) {
+            if (user.getAccounts() != null) {
+                for (Account account : user.getAccounts()) {
                     ObjectNode accountNode = objectMapper.createObjectNode();
                     accountNode.put("balance", account.getBalance());
 
                     ArrayNode cardsArray = accountNode.putArray("cards");
-                    if(account.getCards() != null) {
-                        for(Card card : account.getCards().get(account.getIBAN())) {
+                    if (account.getCards() != null) {
+                        for (Card card : account.getCards().get(account.getIBAN())) {
                             ObjectNode cardNode = objectMapper.createObjectNode();
                             cardNode.put("cardNumber", card.getCardNumber());
                             cardNode.put("status", card.getStatus());

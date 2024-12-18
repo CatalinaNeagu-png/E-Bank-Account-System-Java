@@ -1,46 +1,30 @@
 package org.poo.commands;
 
+import lombok.Data;
 import org.poo.commandUtils.Command;
-import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
 import org.poo.user.Account;
 
 import java.util.ArrayList;
 
-public class SetMinimumBalanceCommand extends Command {
+@Data
+public final class SetMinimumBalanceCommand extends Command {
     private String account;
     private double amount;
     private ArrayList<User> users;
-    private ValidatorContext context;
-
-    public void setAccountCommand(String account) {
-        this.account = account;
-    }
-
-    public void setAmountCommand(double amount) {
-        this.amount = amount;
-    }
-
-    public void setUsersCommand(ArrayList<User> users) {
-        this.users = users;
-    }
-
-    public void setContextCommand(ValidatorContext context) {
-        this.context = context;
-    }
 
     @Override
     public void execute() {
-        for(User user : users) {
-            if(user.getAccounts() != null) {
-                for(Account account : user.getAccounts()) {
-                    if(account.getIBAN().equals(this.account)) {
-                        account.setMinimumBalance(amount);
-                        System.out.println("The minimum balance for account " + account.getIBAN() + " has been set to " + amount);
+        for (User user : users) {
+            if (user.getAccounts() != null) {
+                for (Account acc : user.getAccounts()) {
+                    if (acc.getIBAN().equals(account)) {
+                        acc.setMinimumBalance(amount);
                         return;
                     }
                 }
             }
+            break;
         }
     }
 }

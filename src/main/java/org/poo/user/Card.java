@@ -3,14 +3,15 @@ package org.poo.user;
 import lombok.Data;
 
 @Data
-public class Card {
+public final class Card {
     private String cardNumber;
     private String status;
     private String account;
     private boolean isUsed;
     private boolean isOneTime;
 
-    public Card(String cardNumber, String status, String account) {
+    public Card(final String cardNumber, final String status,
+                final String account) {
         this.cardNumber = cardNumber;
         this.status = status;
         this.account = account;
@@ -18,5 +19,7 @@ public class Card {
         this.isOneTime = false;
     }
 
-    public Card() {}
+    public Card() {
+
+    }
 }

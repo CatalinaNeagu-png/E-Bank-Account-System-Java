@@ -7,17 +7,20 @@ import org.poo.commandUtils.Command;
 import org.poo.inputClasses.User;
 import org.poo.user.Account;
 
-public class AccountNotDeleted implements InputValidator {
+public final class AccountNotDeleted implements InputValidator {
 
     @Override
-    public void validate(Command command, User user, ArrayNode output, Account account, double[] convertedAmount) {
+    public void validate(final Command command, final User user,
+                         final ArrayNode output, final Account account,
+                         final double[] convertedAmount) {
         ObjectMapper objectMapper = new ObjectMapper();
         ObjectNode result = objectMapper.createObjectNode();
 
         result.put("command", "deleteAccount");
 
         ObjectNode outputNode = objectMapper.createObjectNode();
-        outputNode.put("error", "Account couldn't be deleted - see org.poo.transactions for details");
+        outputNode.put("error", "Account couldn't be deleted - "
+                + "see org.poo.transactions for details");
         outputNode.put("timestamp", command.getTimestamp());
 
         result.set("output", outputNode);
