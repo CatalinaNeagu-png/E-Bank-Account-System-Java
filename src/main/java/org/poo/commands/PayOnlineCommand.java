@@ -10,9 +10,9 @@ import org.poo.exceptions.ExchangeAmount;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
-import org.poo.user.Card;
-import org.poo.user.Transaction;
+import org.poo.userUtils.Account;
+import org.poo.userUtils.Card;
+import org.poo.userUtils.Transaction;
 
 import java.util.ArrayList;
 

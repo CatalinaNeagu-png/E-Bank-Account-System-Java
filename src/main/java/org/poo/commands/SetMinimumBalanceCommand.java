@@ -3,7 +3,7 @@ package org.poo.commands;
 import lombok.Data;
 import org.poo.commandUtils.Command;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.ArrayList;
 

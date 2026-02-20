@@ -9,7 +9,7 @@ import org.poo.exceptions.ExchangeAmount;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.*;
 
@@ -31,7 +31,6 @@ public final class SplitPaymentCommand extends Command {
         boolean error = false;
         String lastAccountNoFunds = null;
         LinkedHashMap<Account, User> userMap = orderAccounts(users, accounts);
-        HashSet<User> processedUsers = new HashSet<>();
 
         ObjectNode baseTransaction = objectMapper.createObjectNode();
         baseTransaction.put("timestamp", timestamp);

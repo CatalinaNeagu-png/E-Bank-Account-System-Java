@@ -9,7 +9,7 @@ import org.poo.exceptions.ExchangeAmount;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.ArrayList;
 
@@ -96,6 +96,4 @@ public final class SendMoneyCommand extends Command {
         transactionReceiver.put("transferType", "received");
         userReceiver.addTransaction(transactionReceiver);
     }
-
-
 }

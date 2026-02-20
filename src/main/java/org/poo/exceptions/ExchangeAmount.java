@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commandUtils.Command;
 import org.poo.inputClasses.Exchange;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.*;
 

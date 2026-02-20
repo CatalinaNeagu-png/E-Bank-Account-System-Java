@@ -9,7 +9,7 @@ import org.poo.exceptions.AccountDeleted;
 import org.poo.exceptions.AccountNotDeleted;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.ArrayList;
 

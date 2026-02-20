@@ -8,7 +8,7 @@ import org.poo.commandUtils.Command;
 import org.poo.exceptions.AccountNotFound;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
+import org.poo.userUtils.Account;
 
 import java.util.ArrayList;
 import java.util.HashSet;

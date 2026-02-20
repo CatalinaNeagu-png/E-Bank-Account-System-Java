@@ -6,8 +6,8 @@ import lombok.Data;
 import org.poo.commandUtils.Command;
 import org.poo.exceptions.ValidatorContext;
 import org.poo.inputClasses.User;
-import org.poo.user.Account;
-import org.poo.user.Card;
+import org.poo.userUtils.Account;
+import org.poo.userUtils.Card;
 
 import java.util.ArrayList;
 import java.util.HashMap;

@@ -1,4 +1,4 @@
-package org.poo.user;
+package org.poo.userUtils;
 
 import lombok.Data;
 
